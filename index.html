@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <title>Cocktail Shaker -sovellus</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<script>
+// Luodaan AJAX-olio
+var xhr = new XMLHttpRequest();
+// Kerrotaan mihin osoitteeseen tietopyyntö (GET) lähtee
+xhr.open('GET', 'https://iot.fvh.fi/opendata/uiras/70B3D57050001A97.geojson', true);
+// Määritellään käsittelijä vastauksen saapuessa
+xhr.onreadystatechange = function () {
+  // Jos virheitä ei ole tullut matkalla
+  if (xhr.readyState === 4 && xhr.status === 200) {
+    // Tekstimuotoinen vastaus muutetaan JSON-muotoon ennen tulostusta
+    var data = JSON.parse(xhr.responseText);
+    console.log(data);
+    let paikka = data.properties.location
+    let lampotila = data.properties.measurement.temp_water
+    let aika = data.properties.measurement.time
+
+    document.body.innerHTML = paikka + lampotila + aika
+  }
+};
+// Lähetetään edellä muovattu AJAX-olio
+xhr.send();
+</script>
